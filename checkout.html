@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Complete your AUREX Watches purchase. Secure checkout with multiple payment options." />
+    <title>Checkout — AUREX Watches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌚</text></svg>" />
+</head>
+
+<body class="page-checkout">
+
+    <!-- Navigation (simplified for checkout) -->
+    <header class="site-header scrolled checkout-header" id="siteHeader">
+        <nav class="navbar" role="navigation" aria-label="Checkout navigation">
+            <a href="index.html" class="logo" aria-label="AUREX Watches Home">
+                <span class="logo-icon">◈</span>
+                <div class="logo-text">
+                    <span class="brand-name">AUREX</span>
+                    <span class="brand-tagline">WATCHES</span>
+                </div>
+            </a>
+            <div class="checkout-steps" role="list" aria-label="Checkout progress">
+                <div class="checkout-step active" id="step1indicator" role="listitem">
+                    <span class="step-num">1</span>
+                    <span class="step-name">Shipping</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="checkout-step" id="step2indicator" role="listitem">
+                    <span class="step-num">2</span>
+                    <span class="step-name">Payment</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="checkout-step" id="step3indicator" role="listitem">
+                    <span class="step-num">3</span>
+                    <span class="step-name">Review</span>
+                </div>
+            </div>
+            <div class="checkout-security">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Secured Checkout</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-main">
+        <!-- ============================
+         SUCCESS SCREEN (hidden by default)
+    ============================ -->
+        <div class="success-screen" id="successScreen" hidden>
+            <div class="success-inner">
+                <div class="success-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                </div>
+                <div class="success-badge">Order Confirmed</div>
+                <h1 class="success-title">Thank You For Your Order</h1>
+                <p class="success-subtitle">Your AUREX timepiece is being carefully prepared for delivery.</p>
+                <div class="success-order-box">
+                    <div class="order-detail-row">
+                        <span>Order Number</span>
+                        <strong id="successOrderNum">#AX-000000</strong>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>Estimated Delivery</span>
+                        <strong id="successDelivery">5–7 Business Days</strong>
+                    </div>
+                    <div class="order-detail-row">
+                        <span>Confirmation sent to</span>
+                        <strong id="successEmail">—</strong>
+                    </div>
+                </div>
+                <div class="success-items" id="successItems">
+                    <!-- Order items listed here -->
+                </div>
+                <div class="success-features">
+                    <div class="success-feature">
+                        <span class="feature-icon">📦</span>
+                        <div>
+                            <strong>White Glove Delivery</strong>
+                            <p>Your watch arrives in our signature presentation box.</p>
+                        </div>
+                    </div>
+                    <div class="success-feature">
+                        <span class="feature-icon">🛡️</span>
+                        <div>
+                            <strong>Lifetime Warranty</strong>
+                            <p>Registered for complimentary lifetime servicing.</p>
+                        </div>
+                    </div>
+                    <div class="success-feature">
+                        <span class="feature-icon">📋</span>
+                        <div>
+                            <strong>Certificate of Authenticity</strong>
+                            <p>Enclosed with your timepiece.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="success-actions">
+                    <a href="watches.html" class="btn btn-primary">Continue Shopping</a>
+                    <a href="index.html" class="btn btn-ghost">Return Home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================
+         CHECKOUT FORM
+    ============================ -->
+        <div class="checkout-layout" id="checkoutLayout">
+            <div class="container">
+                <div class="checkout-grid">
+
+                    <!-- Left: Form Panels -->
+                    <div class="checkout-forms">
+                        <!-- Breadcrumb -->
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <ol role="list">
+                                <li><a href="index.html">Home</a></li>
+                                <li aria-hidden="true">›</li>
+                                <li><a href="cart.html">Cart</a></li>
+                                <li aria-hidden="true">›</li>
+                                <li aria-current="page">Checkout</li>
+                            </ol>
+                        </nav>
+
+                        <!-- ---- STEP 1: SHIPPING ---- -->
+                        <div class="checkout-panel" id="panelShipping">
+                            <div class="panel-header">
+                                <div class="panel-num">1</div>
+                                <h2 class="panel-title">Shipping Information</h2>
+                            </div>
+                            <form class="checkout-form" id="shippingForm" novalidate
+                                aria-label="Shipping information form">
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="firstName">First Name <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="firstName" name="firstName" placeholder="James"
+                                            autocomplete="given-name" required aria-required="true" />
+                                        <span class="field-error" id="firstNameError" role="alert"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="lastName">Last Name <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="lastName" name="lastName" placeholder="MacCallum"
+                                            autocomplete="family-name" required aria-required="true" />
+                                        <span class="field-error" id="lastNameError" role="alert"></span>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label for="email">Email Address <span class="required"
+                                            aria-label="required">*</span></label>
+                                    <input type="email" id="email" name="email" placeholder="james@example.com"
+                                        autocomplete="email" required aria-required="true" />
+                                    <span class="field-error" id="emailError" role="alert"></span>
+                                </div>
+                                <div class="form-field">
+                                    <label for="phone">Phone Number <span class="required"
+                                            aria-label="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000"
+                                        autocomplete="tel" required aria-required="true" />
+                                    <span class="field-error" id="phoneError" role="alert"></span>
+                                </div>
+                                <div class="form-field">
+                                    <label for="address">Street Address <span class="required"
+                                            aria-label="required">*</span></label>
+                                    <input type="text" id="address" name="address" placeholder="123 Park Avenue"
+                                        autocomplete="street-address" required aria-required="true" />
+                                    <span class="field-error" id="addressError" role="alert"></span>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="city">City <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="city" name="city" placeholder="New York"
+                                            autocomplete="address-level2" required aria-required="true" />
+                                        <span class="field-error" id="cityError" role="alert"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="state">State / Province</label>
+                                        <input type="text" id="state" name="state" placeholder="NY"
+                                            autocomplete="address-level1" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="zip">ZIP / Postal Code <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="zip" name="zip" placeholder="10001"
+                                            autocomplete="postal-code" required aria-required="true" />
+                                        <span class="field-error" id="zipError" role="alert"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="country">Country <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <select id="country" name="country" autocomplete="country-name" required
+                                            aria-required="true">
+                                            <option value="">Select country</option>
+                                            <option value="US">United States</option>
+                                            <option value="GB">United Kingdom</option>
+                                            <option value="AE">UAE</option>
+                                            <option value="IN">India</option>
+                                            <option value="CH">Switzerland</option>
+                                            <option value="FR">France</option>
+                                            <option value="DE">Germany</option>
+                                            <option value="IT">Italy</option>
+                                            <option value="JP">Japan</option>
+                                            <option value="SG">Singapore</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="CA">Canada</option>
+                                        </select>
+                                        <span class="field-error" id="countryError" role="alert"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Shipping Method -->
+                                <div class="shipping-methods" role="group" aria-label="Shipping method">
+                                    <h3 class="field-section-title">Shipping Method</h3>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="standard" id="shippingStandard"
+                                            checked aria-describedby="standardDesc" />
+                                        <div class="shipping-option-content">
+                                            <div class="shipping-option-left">
+                                                <span class="shipping-option-name">Standard Delivery</span>
+                                                <span class="shipping-option-desc" id="standardDesc">5–7 business
+                                                    days</span>
+                                            </div>
+                                            <span class="shipping-option-price gold-text">Free</span>
+                                        </div>
+                                    </label>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="express" id="shippingExpress"
+                                            aria-describedby="expressDesc" />
+                                        <div class="shipping-option-content">
+                                            <div class="shipping-option-left">
+                                                <span class="shipping-option-name">Express Delivery</span>
+                                                <span class="shipping-option-desc" id="expressDesc">2–3 business
+                                                    days</span>
+                                            </div>
+                                            <span class="shipping-option-price">$35.00</span>
+                                        </div>
+                                    </label>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shippingMethod" value="overnight"
+                                            id="shippingOvernight" aria-describedby="overnightDesc" />
+                                        <div class="shipping-option-content">
+                                            <div class="shipping-option-left">
+                                                <span class="shipping-option-name">White Glove Overnight</span>
+                                                <span class="shipping-option-desc" id="overnightDesc">Next business day
+                                                    with concierge delivery</span>
+                                            </div>
+                                            <span class="shipping-option-price">$120.00</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-full" id="continueToPayment">
+                                    Continue to Payment
+                                    <span class="btn-arrow">→</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- ---- STEP 2: PAYMENT ---- -->
+                        <div class="checkout-panel locked" id="panelPayment" aria-disabled="true">
+                            <div class="panel-header">
+                                <div class="panel-num">2</div>
+                                <h2 class="panel-title">Payment</h2>
+                                <div class="panel-lock" aria-hidden="true">🔒</div>
+                            </div>
+
+                            <div class="payment-methods" role="group" aria-label="Payment method">
+                                <label class="payment-tab">
+                                    <input type="radio" name="paymentMethod" value="card" id="payCard" checked />
+                                    <span class="tab-label">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <rect x="1" y="4" width="22" height="16" rx="2" />
+                                            <line x1="1" y1="10" x2="23" y2="10" />
+                                        </svg>
+                                        Credit / Debit Card
+                                    </span>
+                                </label>
+                                <label class="payment-tab">
+                                    <input type="radio" name="paymentMethod" value="upi" id="payUPI" />
+                                    <span class="tab-label">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="M12 6v6l4 2" />
+                                        </svg>
+                                        UPI / Digital Wallet
+                                    </span>
+                                </label>
+                                <label class="payment-tab">
+                                    <input type="radio" name="paymentMethod" value="cod" id="payCOD" />
+                                    <span class="tab-label">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M17 9V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                                            <rect x="9" y="11" width="12" height="10" rx="2" />
+                                            <circle cx="15" cy="16" r="2" />
+                                        </svg>
+                                        Cash on Delivery
+                                    </span>
+                                </label>
+                            </div>
+
+                            <!-- Card Form -->
+                            <form class="payment-form" id="paymentForm" novalidate aria-label="Payment details">
+                                <!-- Credit Card Panel -->
+                                <div id="cardPanel">
+                                    <div class="card-preview" aria-hidden="true">
+                                        <div class="card-front">
+                                            <div class="card-chip"></div>
+                                            <div class="card-number-display" id="cardNumberDisplay">•••• •••• •••• ••••
+                                            </div>
+                                            <div class="card-bottom">
+                                                <div>
+                                                    <div class="card-label">Card Holder</div>
+                                                    <div class="card-holder-display" id="cardHolderDisplay">YOUR NAME
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="card-label">Expires</div>
+                                                    <div class="card-expiry-display" id="cardExpiryDisplay">MM/YY</div>
+                                                </div>
+                                                <div class="card-brand-icon">AUREX</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="cardNumber">Card Number <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="cardNumber" name="cardNumber"
+                                            placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number"
+                                            inputmode="numeric" required aria-required="true" />
+                                        <span class="field-error" id="cardNumberError" role="alert"></span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="cardHolder">Cardholder Name <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="cardHolder" name="cardHolder"
+                                            placeholder="James MacCallum" autocomplete="cc-name" required
+                                            aria-required="true" />
+                                        <span class="field-error" id="cardHolderError" role="alert"></span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-field">
+                                            <label for="cardExpiry">Expiry Date <span class="required"
+                                                    aria-label="required">*</span></label>
+                                            <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY"
+                                                maxlength="5" autocomplete="cc-exp" required aria-required="true" />
+                                            <span class="field-error" id="cardExpiryError" role="alert"></span>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="cardCVV">CVV <span class="required"
+                                                    aria-label="required">*</span></label>
+                                            <input type="text" id="cardCVV" name="cardCVV" placeholder="•••"
+                                                maxlength="4" autocomplete="cc-csc" inputmode="numeric" required
+                                                aria-required="true" />
+                                            <span class="field-error" id="cardCVVError" role="alert"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- UPI Panel -->
+                                <div id="upiPanel" style="display:none;">
+                                    <div class="upi-options">
+                                        <label class="upi-option">
+                                            <input type="radio" name="upiType" value="gpay" id="upiGPay" checked />
+                                            <span class="upi-label">Google Pay</span>
+                                        </label>
+                                        <label class="upi-option">
+                                            <input type="radio" name="upiType" value="phonepe" id="upiPhonePe" />
+                                            <span class="upi-label">PhonePe</span>
+                                        </label>
+                                        <label class="upi-option">
+                                            <input type="radio" name="upiType" value="paytm" id="upiPaytm" />
+                                            <span class="upi-label">Paytm</span>
+                                        </label>
+                                        <label class="upi-option">
+                                            <input type="radio" name="upiType" value="other" id="upiOther" />
+                                            <span class="upi-label">Other UPI</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="upiId">UPI ID <span class="required"
+                                                aria-label="required">*</span></label>
+                                        <input type="text" id="upiId" name="upiId" placeholder="yourname@upi" />
+                                        <span class="field-error" id="upiIdError" role="alert"></span>
+                                    </div>
+                                    <div class="upi-note">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            width="16" height="16">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="8" x2="12" y2="12" />
+                                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                                        </svg>
+                                        A payment request will be sent to your UPI app for confirmation.
+                                    </div>
+                                </div>
+
+                                <!-- COD Panel -->
+                                <div id="codPanel" style="display:none;">
+                                    <div class="cod-info">
+                                        <div class="cod-icon" aria-hidden="true">💰</div>
+                                        <h3 class="cod-title">Cash on Delivery</h3>
+                                        <p class="cod-text">Pay when your watch is delivered by our concierge. Available
+                                            for orders under $10,000. A delivery confirmation will be sent to your
+                                            email.</p>
+                                        <div class="cod-fee">
+                                            <span>COD Service Fee:</span>
+                                            <strong class="gold-text">$25.00</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="billing-section">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="billingSame" checked
+                                            aria-describedby="billingSameDesc" />
+                                        <span class="checkbox-custom"></span>
+                                        <span id="billingSameDesc">Billing address same as shipping</span>
+                                    </label>
+                                </div>
+
+                                <div class="payment-security-note">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                        width="16" height="16">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                    Your payment information is encrypted with 256-bit SSL. We never store your card
+                                    details.
+                                </div>
+
+                                <button type="button" class="btn btn-outline btn-full" id="backToShipping">
+                                    ← Back to Shipping
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-full" id="continueToReview">
+                                    Review Order
+                                    <span class="btn-arrow">→</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- ---- STEP 3: REVIEW ---- -->
+                        <div class="checkout-panel locked" id="panelReview" aria-disabled="true">
+                            <div class="panel-header">
+                                <div class="panel-num">3</div>
+                                <h2 class="panel-title">Review & Place Order</h2>
+                                <div class="panel-lock" aria-hidden="true">🔒</div>
+                            </div>
+                            <div class="review-content" id="reviewContent">
+                                <!-- Rendered by JS -->
+                            </div>
+                            <div class="place-order-section">
+                                <label class="checkbox-label terms-label">
+                                    <input type="checkbox" id="termsAgree" required aria-required="true"
+                                        aria-describedby="termsDesc" />
+                                    <span class="checkbox-custom"></span>
+                                    <span id="termsDesc">I agree to the <a href="#" class="gold-text">Terms of
+                                            Service</a> and <a href="#" class="gold-text">Privacy Policy</a></span>
+                                </label>
+                                <span class="field-error" id="termsError" role="alert"></span>
+                                <button type="button" class="btn btn-outline btn-full" id="backToPayment">
+                                    ← Back to Payment
+                                </button>
+                                <button type="button" class="btn btn-primary btn-full place-order-btn"
+                                    id="placeOrderBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                        width="18" height="18">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                    Place Order Securely
+                                </button>
+                                <p class="order-disclaimer">By placing your order, you agree to AUREX's terms and
+                                    conditions. All prices are in USD.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Order Summary -->
+                    <aside class="checkout-summary" aria-label="Order summary">
+                        <div class="summary-sticky">
+                            <h2 class="summary-title">Order Summary</h2>
+                            <div class="summary-items" id="checkoutSummaryItems">
+                                <!-- Rendered by JS -->
+                            </div>
+                            <div class="summary-lines" id="checkoutSummaryLines">
+                                <div class="summary-line">
+                                    <span>Subtotal</span>
+                                    <span id="checkoutSubtotal">$0.00</span>
+                                </div>
+                                <div class="summary-line" id="shippingLine">
+                                    <span>Shipping</span>
+                                    <span id="checkoutShipping" class="gold-text">Free</span>
+                                </div>
+                                <div class="summary-line" id="codLine" style="display:none;">
+                                    <span>COD Fee</span>
+                                    <span id="checkoutCOD">$25.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Tax (8%)</span>
+                                    <span id="checkoutTax">$0.00</span>
+                                </div>
+                                <div class="summary-line summary-total">
+                                    <span>Total</span>
+                                    <span id="checkoutTotal">$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="checkout-guarantee">
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">🔒</span>
+                                    <span>256-bit encrypted checkout</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">✅</span>
+                                    <span>Certificate of authenticity included</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">🛡️</span>
+                                    <span>Lifetime warranty on all pieces</span>
+                                </div>
+                                <div class="guarantee-item">
+                                    <span class="guarantee-icon">↩️</span>
+                                    <span>30-day hassle-free returns</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

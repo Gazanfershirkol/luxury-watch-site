@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AUREX Watches — Extraordinary timepieces crafted for those who define luxury. Explore our collections of Swiss-inspired precision watches." />
+  <meta name="keywords"
+    content="luxury watches, AUREX, premium timepieces, Swiss watches, gold watches, luxury brand" />
+  <title>AUREX Watches — Define Time. Define Luxury.</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon (inline SVG data URI) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌚</text></svg>" />
+</head>
+
+<body class="page-home">
+
+  <!-- ========================
+       NOTIFICATION BAR
+  ======================== -->
+  <div class="notification-bar" id="notificationBar">
+    <p>Free worldwide shipping on orders over $500 &nbsp;|&nbsp; <span class="gold-text">Limited Heritage Collection now
+        available</span></p>
+    <button class="notif-close" id="notifClose" aria-label="Close notification">✕</button>
+  </div>
+
+  <!-- ========================
+       NAVIGATION
+  ======================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="index.html" class="logo" aria-label="AUREX Watches Home">
+        <span class="logo-icon">◈</span>
+        <div class="logo-text">
+          <span class="brand-name">AUREX</span>
+          <span class="brand-tagline">WATCHES</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li class="has-dropdown">
+          <a href="watches.html" class="nav-link">Collections</a>
+          <div class="dropdown-menu">
+            <a href="watches.html?filter=heritage" class="dropdown-item">Heritage</a>
+            <a href="watches.html?filter=sport" class="dropdown-item">Sport Precision</a>
+            <a href="watches.html?filter=dress" class="dropdown-item">Dress Series</a>
+            <a href="watches.html?filter=limited" class="dropdown-item">Limited Edition</a>
+          </div>
+        </li>
+        <li><a href="watches.html" class="nav-link">Watches</a></li>
+        <li><a href="#story" class="nav-link">Our Story</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+        <a href="cart.html" class="nav-icon-btn cart-btn" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="search">
+      <div class="search-container">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search watches, collections..."
+          aria-label="Search" />
+        <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul role="list">
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="watches.html" class="mobile-link">All Watches</a></li>
+        <li><a href="watches.html?filter=heritage" class="mobile-link">Heritage Collection</a></li>
+        <li><a href="watches.html?filter=sport" class="mobile-link">Sport Precision</a></li>
+        <li><a href="watches.html?filter=dress" class="mobile-link">Dress Series</a></li>
+        <li><a href="watches.html?filter=limited" class="mobile-link">Limited Edition</a></li>
+        <li><a href="#story" class="mobile-link">Our Story</a></li>
+        <li><a href="cart.html" class="mobile-link">Cart (<span id="mobileCartCount">0</span>)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================
+         HERO SECTION
+    ======================== -->
+    <section class="hero" id="hero" aria-label="Hero section">
+      <div class="hero-bg">
+        <div class="hero-bg-image"
+          style="background-image: url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1800&q=85&fit=crop')">
+        </div>
+        <div class="hero-overlay"></div>
+        <!-- Animated particles -->
+        <div class="hero-particles" id="heroParticles"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-line"></span>
+          <span class="badge-text">Est. 1962 · Swiss Precision</span>
+          <span class="badge-line"></span>
+        </div>
+        <h1 class="hero-title">
+          <span class="title-line">Timeless</span>
+          <span class="title-line hero-italic">Precision.</span>
+          <span class="title-line">Infinite <span class="gold-text">Legacy.</span></span>
+        </h1>
+        <p class="hero-subtitle">
+          Every AUREX timepiece is a masterwork — born from decades of horological obsession,
+          sculpted by human hands, and destined for those who refuse to settle.
+        </p>
+        <div class="hero-cta">
+          <a href="watches.html" class="btn btn-primary" id="heroExploreBtn">
+            Explore Collection
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#story" class="btn btn-ghost">
+            Our Story
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">60+</span>
+            <span class="stat-label">Years of Craft</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">148</span>
+            <span class="stat-label">Unique Pieces</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">89</span>
+            <span class="stat-label">Countries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-text">Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========================
+         FEATURED WATCHES CAROUSEL
+    ======================== -->
+    <section class="featured" id="featured" aria-label="Featured watches">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="label-line"></span>
+            <span>Exceptional Timepieces</span>
+            <span class="label-line"></span>
+          </div>
+          <h2 class="section-title">Featured <span class="gold-text">Collection</span></h2>
+          <p class="section-subtitle">Discover the watches that define an era</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous watches">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="carousel-track-container" role="region" aria-label="Featured watches carousel">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Featured cards rendered by JS -->
+            </div>
+          </div>
+
+          <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next watches">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel navigation"></div>
+
+        <div class="featured-cta">
+          <a href="watches.html" class="btn btn-outline">View All Watches</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         BRAND STORY SECTION
+    ======================== -->
+    <section class="story" id="story" aria-label="Brand story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-images">
+            <div class="story-img-main">
+              <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700&q=85&fit=crop"
+                alt="Master watchmaker at work in the AUREX atelier" loading="lazy" />
+              <div class="story-img-badge">
+                <div class="badge-inner">
+                  <span class="badge-year">1962</span>
+                  <span class="badge-desc">Founded</span>
+                </div>
+              </div>
+            </div>
+            <div class="story-img-secondary">
+              <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&q=85&fit=crop"
+                alt="Close-up of precision watch mechanism" loading="lazy" />
+            </div>
+          </div>
+          <div class="story-content">
+            <div class="section-label left-align">
+              <span class="label-line"></span>
+              <span>Our Heritage</span>
+            </div>
+            <h2 class="section-title left-align">More Than a Watch.<br /><span class="gold-text">A Way of Life.</span>
+            </h2>
+            <p class="story-text">
+              Born in the ateliers of Geneva in 1962, AUREX was founded on a single conviction: that a watch is never
+              merely an instrument. It is a statement of who you are and what you stand for.
+            </p>
+            <p class="story-text">
+              Our master craftsmen dedicate hundreds of hours to every movement — assembling, calibrating, and
+              perfecting each component by hand. The result is not just a timepiece. It is a legacy you carry on your
+              wrist.
+            </p>
+            <div class="story-pillars">
+              <div class="pillar">
+                <div class="pillar-icon">◈</div>
+                <div class="pillar-body">
+                  <h3>Artisan Craft</h3>
+                  <p>Each watch is assembled by a single master craftsman from start to finish.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">◈</div>
+                <div class="pillar-body">
+                  <h3>Swiss Movement</h3>
+                  <p>Proprietary in-house calibres with ±1 second per day precision.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">◈</div>
+                <div class="pillar-body">
+                  <h3>Lifetime Service</h3>
+                  <p>Every AUREX comes with complimentary service for life.</p>
+                </div>
+              </div>
+            </div>
+            <a href="watches.html" class="btn btn-primary">Discover the Collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         COLLECTION CATEGORIES
+    ======================== -->
+    <section class="collections" id="collections" aria-label="Watch collections">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="label-line"></span>
+            <span>Browse by Collection</span>
+            <span class="label-line"></span>
+          </div>
+          <h2 class="section-title">Curated <span class="gold-text">Collections</span></h2>
+        </div>
+        <div class="collections-grid" id="collectionsGrid">
+          <!-- Collection cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         CRAFTSMANSHIP PARALLAX
+    ======================== -->
+    <section class="craftsmanship-parallax" aria-label="Craftsmanship">
+      <div class="parallax-bg"
+        style="background-image: url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1800&q=85&fit=crop')">
+      </div>
+      <div class="parallax-overlay"></div>
+      <div class="parallax-content">
+        <div class="section-label">
+          <span class="label-line"></span>
+          <span>The AUREX Standard</span>
+          <span class="label-line"></span>
+        </div>
+        <h2 class="parallax-title">400 Hours of<br /><span class="gold-text">Pure Craftsmanship</span></h2>
+        <p class="parallax-text">From the first sketch to the final inspection — every AUREX is a testament to human
+          obsession with perfection.</p>
+        <a href="watches.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ========================
+         TESTIMONIALS
+    ======================== -->
+    <section class="testimonials" id="testimonials" aria-label="Customer testimonials">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="label-line"></span>
+            <span>Client Stories</span>
+            <span class="label-line"></span>
+          </div>
+          <h2 class="section-title">Worn by Those Who <span class="gold-text">Lead</span></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial-text">"The Midnight Calibre I purchased three years ago has not only kept perfect time
+              — it has started conversations at every boardroom I've entered. AUREX is not a watch. It's a presence."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">JM</div>
+              <div>
+                <span class="author-name">Tanush Muddapur</span>
+                <span class="author-title">CEO, TBOX</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card featured-testimonial">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial-text">"I've collected watches for twenty years. AUREX is the only brand where every
+              watch feels better in person than in any photograph. The finishing on my Heritage Tourbillon is simply
+              breathtaking."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">SL</div>
+              <div>
+                <span class="author-name">Balaji Gawde</span>
+                <span class="author-title">Founder, APEX IRON</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial-text">"Gifted my father the AUREX Royal Moonphase for his retirement. He wore it at my
+              wedding two weeks later. He said it was the most beautiful thing he had ever owned. I agree."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AK</div>
+              <div>
+                <span class="author-name">Rakshith kulkarni</span>
+                <span class="author-title">CEO ,ABHI CART</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         NEWSLETTER
+    ======================== -->
+    <section class="newsletter" id="newsletter" aria-label="Newsletter signup">
+      <div class="container">
+        <div class="newsletter-inner">
+          <div class="newsletter-content">
+            <h2 class="newsletter-title">Join the <span class="gold-text">Inner Circle</span></h2>
+            <p class="newsletter-text">Be the first to discover new collections, private events, and exclusive preview
+              access. Only for the discerning few.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" aria-label="Newsletter subscription form" novalidate>
+            <div class="form-group">
+              <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Your email address"
+                aria-label="Email address" required />
+              <button type="submit" class="btn btn-primary" id="newsletterSubmit">Subscribe</button>
+            </div>
+            <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       FOOTER
+  ======================== -->
+  <footer class="site-footer" id="contact" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="AUREX Watches">
+            <span class="logo-icon">◈</span>
+            <div class="logo-text">
+              <span class="brand-name">AUREX</span>
+              <span class="brand-tagline">WATCHES</span>
+            </div>
+          </a>
+          <p class="footer-brand-text">Crafting extraordinary timepieces since 1962. Every second counts. Make it AUREX.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collections -->
+        <div class="footer-nav">
+          <h3 class="footer-nav-title">Collections</h3>
+          <ul role="list">
+            <li><a href="watches.html?filter=heritage">Heritage Series</a></li>
+            <li><a href="watches.html?filter=sport">Sport Precision</a></li>
+            <li><a href="watches.html?filter=dress">Dress Collection</a></li>
+            <li><a href="watches.html?filter=limited">Limited Edition</a></li>
+            <li><a href="watches.html?filter=complication">Grand Complications</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-nav">
+          <h3 class="footer-nav-title">Company</h3>
+          <ul role="list">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#">Craftsmanship</a></li>
+            <li><a href="#">Boutiques</a></li>
+            <li><a href="#">Press & Media</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-nav">
+          <h3 class="footer-nav-title">Support</h3>
+          <ul role="list">
+            <li><a href="#">Watch Service</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Authenticity Guarantee</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 AUREX Watches. All rights reserved. | Crafted with precision. - Gazanfer shirkol</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       PRODUCT DETAIL MODAL
+  ======================== -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName"
+    hidden>
+    <div class="modal-container">
+      <button class="modal-close" id="modalClose" aria-label="Close product details">✕</button>
+      <div class="modal-grid">
+        <div class="modal-gallery">
+          <div class="modal-main-img">
+            <img id="modalImage" src="" alt="" />
+          </div>
+          <div class="modal-thumbnails" id="modalThumbnails"></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-badge" id="modalBadge"></div>
+          <h2 class="modal-title" id="modalProductName"></h2>
+          <p class="modal-collection" id="modalCollection"></p>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-specs" id="modalSpecs"></div>
+          <div class="modal-actions">
+            <div class="quantity-selector">
+              <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary btn-full" id="modalAddToCart">Add to Cart</button>
+          </div>
+          <div class="modal-extras">
+            <span class="extra-item">🔒 Secure Payment</span>
+            <span class="extra-item">📦 Free Shipping</span>
+            <span class="extra-item">✅ Authenticity Certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+
+</html>

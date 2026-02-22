@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Your AUREX Watches shopping cart. Review your selected timepieces, update quantities, and proceed to secure checkout." />
+    <title>Shopping Cart — AUREX Watches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌚</text></svg>" />
+</head>
+
+<body class="page-cart">
+
+    <!-- Notification Bar -->
+    <div class="notification-bar" id="notificationBar">
+        <p>Free worldwide shipping on orders over $500 &nbsp;|&nbsp; <span class="gold-text">Limited Heritage Collection
+                now available</span></p>
+        <button class="notif-close" id="notifClose" aria-label="Close notification">✕</button>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header scrolled" id="siteHeader">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="AUREX Watches Home">
+                <span class="logo-icon">◈</span>
+                <div class="logo-text">
+                    <span class="brand-name">AUREX</span>
+                    <span class="brand-tagline">WATCHES</span>
+                </div>
+            </a>
+            <ul class="nav-links" role="list">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="watches.html" class="nav-link">Collections</a></li>
+                <li><a href="watches.html" class="nav-link">Watches</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </button>
+                <a href="cart.html" class="nav-icon-btn cart-btn active" aria-label="Shopping cart" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+        <div class="search-overlay" id="searchOverlay" role="search">
+            <div class="search-container">
+                <input type="search" class="search-input" id="searchInput" placeholder="Search watches, collections..."
+                    aria-label="Search" />
+                <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <ul role="list">
+                <li><a href="index.html" class="mobile-link">Home</a></li>
+                <li><a href="watches.html" class="mobile-link">All Watches</a></li>
+                <li><a href="cart.html" class="mobile-link">Cart (<span id="mobileCartCount">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="cart-main">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-hidden="true">›</li>
+                    <li aria-current="page">Shopping Cart</li>
+                </ol>
+            </nav>
+
+            <!-- Page Title -->
+            <div class="cart-page-header">
+                <h1 class="cart-page-title">Your <span class="gold-text">Cart</span></h1>
+                <p class="cart-page-subtitle" id="cartSubtitle">Review your timepieces before checkout</p>
+            </div>
+
+            <!-- Cart Layout -->
+            <div class="cart-layout" id="cartLayout">
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+                    <div class="cart-items-header">
+                        <span>Product</span>
+                        <span class="hide-mobile">Price</span>
+                        <span>Quantity</span>
+                        <span class="hide-mobile">Total</span>
+                        <span></span>
+                    </div>
+                    <div class="cart-items-list" id="cartItemsList" role="list" aria-label="Cart items">
+                        <!-- Cart items rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <aside class="cart-summary" aria-label="Order summary">
+                    <h2 class="summary-title">Order Summary</h2>
+
+                    <div class="summary-lines">
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Shipping</span>
+                            <span id="summaryShipping" class="gold-text">Free</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Tax (8%)</span>
+                            <span id="summaryTax">$0.00</span>
+                        </div>
+                        <div class="summary-line summary-total">
+                            <span>Total</span>
+                            <span id="summaryTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div class="promo-section">
+                        <h3 class="promo-title">Promo Code</h3>
+                        <div class="promo-form">
+                            <input type="text" id="promoInput" class="promo-input" placeholder="Enter code"
+                                aria-label="Promo code" />
+                            <button class="btn btn-outline" id="promoApply">Apply</button>
+                        </div>
+                        <p class="promo-hint" id="promoMessage"></p>
+                    </div>
+
+                    <!-- Security Badges -->
+                    <div class="security-badges">
+                        <span class="security-badge">🔒 SSL Secured</span>
+                        <span class="security-badge">✅ Authenticity Guaranteed</span>
+                        <span class="security-badge">📦 Free Worldwide Shipping</span>
+                    </div>
+
+                    <!-- CTA -->
+                    <a href="checkout.html" class="btn btn-primary btn-full" id="checkoutBtn">
+                        Proceed to Checkout
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="watches.html" class="continue-shopping">
+                        ← Continue Shopping
+                    </a>
+                </aside>
+            </div>
+
+            <!-- Empty Cart -->
+            <div class="empty-cart" id="emptyCart" hidden>
+                <div class="empty-cart-icon" aria-hidden="true">◈</div>
+                <h2 class="empty-cart-title">Your cart is empty</h2>
+                <p class="empty-cart-text">It seems you haven't selected any timepieces yet. Explore our collection and
+                    find the perfect watch.</p>
+                <a href="watches.html" class="btn btn-primary">Explore Collection</a>
+            </div>
+
+            <!-- You May Also Like -->
+            <section class="also-like" id="alsoLike" aria-label="Suggested watches">
+                <div class="section-header">
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        <span>Complete Your Collection</span>
+                        <span class="label-line"></span>
+                    </div>
+                    <h2 class="section-title">You May Also <span class="gold-text">Like</span></h2>
+                </div>
+                <div class="also-like-grid" id="alsoLikeGrid">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">◈</span>
+                        <div class="logo-text">
+                            <span class="brand-name">AUREX</span>
+                            <span class="brand-tagline">WATCHES</span>
+                        </div>
+                    </a>
+                    <p class="footer-brand-text">Crafting extraordinary timepieces since 1962.</p>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Collections</h3>
+                    <ul role="list">
+                        <li><a href="watches.html?filter=heritage">Heritage Series</a></li>
+                        <li><a href="watches.html?filter=sport">Sport Precision</a></li>
+                        <li><a href="watches.html?filter=dress">Dress Collection</a></li>
+                        <li><a href="watches.html?filter=limited">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Support</h3>
+                    <ul role="list">
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Authenticity Guarantee</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Company</h3>
+                    <ul role="list">
+                        <li><a href="index.html#story">Our Story</a></li>
+                        <li><a href="#">Boutiques</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2024 AUREX Watches. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

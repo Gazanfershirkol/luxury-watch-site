@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Browse the complete AUREX Watches collection. Filter by collection, price, and style. Luxury Swiss-inspired timepieces for the discerning collector." />
+    <title>Watches — AUREX Luxury Timepieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌚</text></svg>" />
+</head>
+
+<body class="page-watches">
+
+    <!-- Notification Bar -->
+    <div class="notification-bar" id="notificationBar">
+        <p>Free worldwide shipping on orders over $500 &nbsp;|&nbsp; <span class="gold-text">Limited Heritage Collection
+                now available</span></p>
+        <button class="notif-close" id="notifClose" aria-label="Close notification">✕</button>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="AUREX Watches Home">
+                <span class="logo-icon">◈</span>
+                <div class="logo-text">
+                    <span class="brand-name">AUREX</span>
+                    <span class="brand-tagline">WATCHES</span>
+                </div>
+            </a>
+            <ul class="nav-links" role="list">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="watches.html" class="nav-link active" aria-current="page">Collections</a>
+                    <div class="dropdown-menu">
+                        <a href="watches.html?filter=heritage" class="dropdown-item">Heritage</a>
+                        <a href="watches.html?filter=sport" class="dropdown-item">Sport Precision</a>
+                        <a href="watches.html?filter=dress" class="dropdown-item">Dress Series</a>
+                        <a href="watches.html?filter=limited" class="dropdown-item">Limited Edition</a>
+                    </div>
+                </li>
+                <li><a href="watches.html" class="nav-link active">Watches</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </button>
+                <a href="cart.html" class="nav-icon-btn cart-btn" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+        <div class="search-overlay" id="searchOverlay" role="search">
+            <div class="search-container">
+                <input type="search" class="search-input" id="searchInput" placeholder="Search watches, collections..."
+                    aria-label="Search" />
+                <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <ul role="list">
+                <li><a href="index.html" class="mobile-link">Home</a></li>
+                <li><a href="watches.html" class="mobile-link">All Watches</a></li>
+                <li><a href="watches.html?filter=heritage" class="mobile-link">Heritage Collection</a></li>
+                <li><a href="watches.html?filter=sport" class="mobile-link">Sport Precision</a></li>
+                <li><a href="watches.html?filter=dress" class="mobile-link">Dress Series</a></li>
+                <li><a href="watches.html?filter=limited" class="mobile-link">Limited Edition</a></li>
+                <li><a href="cart.html" class="mobile-link">Cart (<span id="mobileCartCount">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero" aria-label="Watches collection header">
+            <div class="page-hero-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=1800&q=85&fit=crop')">
+            </div>
+            <div class="page-hero-overlay"></div>
+            <div class="page-hero-content">
+                <div class="section-label">
+                    <span class="label-line"></span>
+                    <span>The Complete Collection</span>
+                    <span class="label-line"></span>
+                </div>
+                <h1 class="page-hero-title">Our <span class="gold-text">Timepieces</span></h1>
+                <p class="page-hero-subtitle">Every watch, a masterpiece. Every moment, a statement.</p>
+            </div>
+        </section>
+
+        <!-- Filters & Products -->
+        <section class="watches-section" aria-label="Watch catalog">
+            <div class="container">
+                <div class="watches-layout">
+
+                    <!-- Sidebar Filters -->
+                    <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filters">
+                        <div class="filters-header">
+                            <h2 class="filters-title">Refine</h2>
+                            <button class="filters-clear" id="filtersClear">Clear All</button>
+                        </div>
+
+                        <!-- Collection Filter -->
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Collection</h3>
+                            <div class="filter-options" role="group" aria-label="Filter by collection">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="all" id="filterAll" checked />
+                                    <span class="checkmark"></span>
+                                    <span>All Watches</span>
+                                    <span class="filter-count" id="countAll"></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="heritage" id="filterHeritage" />
+                                    <span class="checkmark"></span>
+                                    <span>Heritage</span>
+                                    <span class="filter-count" id="countHeritage"></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="sport" id="filterSport" />
+                                    <span class="checkmark"></span>
+                                    <span>Sport Precision</span>
+                                    <span class="filter-count" id="countSport"></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="dress" id="filterDress" />
+                                    <span class="checkmark"></span>
+                                    <span>Dress Series</span>
+                                    <span class="filter-count" id="countDress"></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="limited" id="filterLimited" />
+                                    <span class="checkmark"></span>
+                                    <span>Limited Edition</span>
+                                    <span class="filter-count" id="countLimited"></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="collection" value="complication"
+                                        id="filterComplication" />
+                                    <span class="checkmark"></span>
+                                    <span>Grand Complications</span>
+                                    <span class="filter-count" id="countComplication"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Price Range</h3>
+                            <div class="price-range-display">
+                                <span id="priceMin">$0</span>
+                                <span id="priceMax">$50,000+</span>
+                            </div>
+                            <div class="range-slider-container">
+                                <input type="range" id="priceRangeMin" min="0" max="50000" value="0" step="500"
+                                    class="range-slider" aria-label="Minimum price" />
+                                <input type="range" id="priceRangeMax" min="0" max="50000" value="50000" step="500"
+                                    class="range-slider" aria-label="Maximum price" />
+                            </div>
+                        </div>
+
+                        <!-- Movement Filter -->
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Movement</h3>
+                            <div class="filter-options" role="group" aria-label="Filter by movement type">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="movement" value="automatic" id="filterAutomatic" />
+                                    <span class="checkmark"></span>
+                                    <span>Automatic</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="movement" value="manual" id="filterManual" />
+                                    <span class="checkmark"></span>
+                                    <span>Manual Winding</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="movement" value="quartz" id="filterQuartz" />
+                                    <span class="checkmark"></span>
+                                    <span>Quartz</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Material Filter -->
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Case Material</h3>
+                            <div class="filter-options" role="group" aria-label="Filter by case material">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="material" value="gold" id="filterGold" />
+                                    <span class="checkmark"></span>
+                                    <span>18K Gold</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="material" value="steel" id="filterSteel" />
+                                    <span class="checkmark"></span>
+                                    <span>Stainless Steel</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="material" value="titanium" id="filterTitanium" />
+                                    <span class="checkmark"></span>
+                                    <span>Titanium</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="material" value="ceramic" id="filterCeramic" />
+                                    <span class="checkmark"></span>
+                                    <span>Ceramic</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Filter Toggle -->
+                        <button class="btn btn-outline mobile-filter-apply" id="mobileFilterApply">Apply
+                            Filters</button>
+                    </aside>
+
+                    <!-- Products Main Area -->
+                    <div class="products-main">
+                        <!-- Toolbar -->
+                        <div class="products-toolbar">
+                            <div class="toolbar-left">
+                                <span class="results-count" id="resultsCount">Loading...</span>
+                                <button class="mobile-filter-toggle" id="mobileFilterToggle" aria-label="Open filters">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+                                    </svg>
+                                    Filters
+                                </button>
+                            </div>
+                            <div class="toolbar-right">
+                                <div class="sort-wrapper">
+                                    <label for="sortSelect" class="sr-only">Sort watches</label>
+                                    <select class="sort-select" id="sortSelect" aria-label="Sort watches">
+                                        <option value="featured">Featured</option>
+                                        <option value="price-asc">Price: Low to High</option>
+                                        <option value="price-desc">Price: High to Low</option>
+                                        <option value="name-asc">Name: A–Z</option>
+                                        <option value="new">Newest First</option>
+                                    </select>
+                                </div>
+                                <div class="view-toggle" role="group" aria-label="View mode">
+                                    <button class="view-btn active" id="gridViewBtn" data-view="grid"
+                                        aria-label="Grid view" aria-pressed="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" />
+                                        </svg>
+                                    </button>
+                                    <button class="view-btn" id="listViewBtn" data-view="list" aria-label="List view"
+                                        aria-pressed="false">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Filters Tags -->
+                        <div class="active-filters" id="activeFilters" aria-label="Active filters"></div>
+
+                        <!-- Product Grid -->
+                        <div class="product-grid" id="productGrid" role="list" aria-label="Watch products">
+                            <!-- Products rendered by JS -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="empty-state" id="emptyState" hidden>
+                            <div class="empty-icon">◈</div>
+                            <h3 class="empty-title">No watches match your filters</h3>
+                            <p class="empty-text">Try adjusting your filter criteria</p>
+                            <button class="btn btn-outline" id="emptyClear">Clear All Filters</button>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination" id="pagination" aria-label="Pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (same as index) -->
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="AUREX Watches">
+                        <span class="logo-icon">◈</span>
+                        <div class="logo-text">
+                            <span class="brand-name">AUREX</span>
+                            <span class="brand-tagline">WATCHES</span>
+                        </div>
+                    </a>
+                    <p class="footer-brand-text">Crafting extraordinary timepieces since 1962.</p>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Collections</h3>
+                    <ul role="list">
+                        <li><a href="watches.html?filter=heritage">Heritage Series</a></li>
+                        <li><a href="watches.html?filter=sport">Sport Precision</a></li>
+                        <li><a href="watches.html?filter=dress">Dress Collection</a></li>
+                        <li><a href="watches.html?filter=limited">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Company</h3>
+                    <ul role="list">
+                        <li><a href="index.html#story">Our Story</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Boutiques</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h3 class="footer-nav-title">Support</h3>
+                    <ul role="list">
+                        <li><a href="#">Watch Service</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2024 AUREX Watches. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName"
+        hidden>
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose" aria-label="Close product details">✕</button>
+            <div class="modal-grid">
+                <div class="modal-gallery">
+                    <div class="modal-main-img">
+                        <img id="modalImage" src="" alt="" />
+                    </div>
+                    <div class="modal-thumbnails" id="modalThumbnails"></div>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-badge" id="modalBadge"></div>
+                    <h2 class="modal-title" id="modalProductName"></h2>
+                    <p class="modal-collection" id="modalCollection"></p>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-specs" id="modalSpecs"></div>
+                    <div class="modal-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                            <span class="qty-value" id="qtyValue">1</span>
+                            <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="modalAddToCart">Add to Cart</button>
+                    </div>
+                    <div class="modal-extras">
+                        <span class="extra-item">🔒 Secure Payment</span>
+                        <span class="extra-item">📦 Free Shipping</span>
+                        <span class="extra-item">✅ Authenticity Certified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
